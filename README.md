@@ -1,6 +1,6 @@
 # Website jualan undangan digital
 
-Website untuk menjual undangan pernikahan 3D: galeri 945 pemandangan, pemilih tempat, adat, bunga, dan waktu, serta demo 3D yang bisa dicoba langsung.
+Website untuk menjual undangan pernikahan 3D: galeri 1.890 template, pemilih tempat, adat, bunga, dan waktu, serta demo 3D yang bisa dicoba langsung.
 
 ## Memasang di Vercel
 

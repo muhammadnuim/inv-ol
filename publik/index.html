@@ -49,7 +49,7 @@
       <div class="isi">
         <h1 id="j-pembuka">Undangan pernikahan yang bisa dijelajahi tamu</h1>
         <p>Tamu berjalan di tempat acara berbentuk 3D, membuka isi undangan satu per satu, lalu mengirim ucapan. Pilih templatenya di bawah, coba isi dengan data kalian, lalu pesan.</p>
-        <p class="angka">3 tempat, 15 pilihan adat, 7 bunga, 3 suasana waktu. Bebas dipadukan jadi <b>945</b> tampilan.</p>
+        <p class="angka">6 tempat, 15 pilihan adat, 7 bunga, 3 suasana waktu. Bebas dipadukan jadi <b>1.890</b> tampilan.</p>
         <div class="aksi">
           <a class="tombol utama besar" href="#template">Pilih template</a>
           <a class="tombol besar" href="#pesan" id="pesanPembuka">Pesan</a>
@@ -124,14 +124,15 @@
 
           <details class="lanjut" id="lanjut">
             <summary>
-              <span>Bunga dan waktu</span>
-              <span class="nilai" id="lanjutNilai">Putih klasik, Senja</span>
+              <span>Bunga, waktu, dan cuaca</span>
+              <span class="nilai" id="lanjutNilai">Putih klasik, Senja, Cerah</span>
               <svg aria-hidden="true"><use href="#i-bawah"/></svg>
             </summary>
             <div class="dalam">
               <fieldset><legend class="sr">Bunga</legend><h3 aria-hidden="true">Bunga</h3><p class="ket-adat">Jenis, warna, dan susunan bunga ikut berganti.</p><div class="opsi-set" id="bungaSet"></div><p class="ket-terpilih" id="bungaKet"></p></fieldset>
               <fieldset><legend class="sr">Waktu</legend><h3 aria-hidden="true">Waktu</h3><p class="ket-adat">Mengubah cahaya di tempat acara, bukan jam acara.</p><div class="opsi-set" id="waktuSet"></div><p class="ket-terpilih" id="waktuKet"></p></fieldset>
-              <p class="petunjuk">Gambar selalu menampilkan tempat, adat, bunga, dan waktu yang kamu pilih.</p>
+              <fieldset><legend class="sr">Cuaca</legend><h3 aria-hidden="true">Cuaca</h3><p class="ket-adat">Suasana kecil yang bergerak di dalam undangan.</p><div class="opsi-set" id="cuacaSet"></div><p class="ket-terpilih" id="cuacaKet"></p></fieldset>
+              <p class="petunjuk">Gambar menampilkan tempat, adat, bunga, dan waktu yang kamu pilih. Cuaca terlihat saat kamu menjelajah.</p>
             </div>
           </details>
         </form>
@@ -184,16 +185,16 @@
     </div>
   </section>
 
-  <!-- 3. 45 template utama -->
+  <!-- 3. 90 template utama -->
   <section class="semua" id="semua" aria-labelledby="j-semua">
     <div class="wadah">
       <div class="semua__kepala">
-        <h2 id="j-semua">45 template utama</h2>
-        <p>Tiga tempat, masing-masing dengan 14 adat dan satu versi tanpa adat. Tekan satu gambar untuk melihatnya lebih besar di atas.</p>
+        <h2 id="j-semua">90 template utama</h2>
+        <p>Enam tempat, masing-masing dengan 14 adat dan satu versi tanpa adat. Tekan satu gambar untuk melihatnya lebih besar di atas.</p>
       </div>
       <div class="tab" role="tablist" aria-label="Tempat" id="tabVenue"></div>
       <div class="kisi-gambar" id="kisiGambar" role="tabpanel"></div>
-      <p class="semua__penutup">Itu baru paduan tempat dan adat. Dengan 7 bunga dan 3 suasana waktu, jadinya 945 tampilan. Semuanya bisa kamu lihat di pemilih di atas.</p>
+      <p class="semua__penutup">Itu baru paduan tempat dan adat. Dengan 7 bunga dan 3 suasana waktu, jadinya 1.890 tampilan. Semuanya bisa kamu lihat di pemilih di atas.</p>
     </div>
   </section>
 
@@ -245,6 +246,20 @@
           </div>
         </article>
         <article class="unggul">
+          <div class="unggul__gambar"><div class="zum"><img src="/gambar/fitur-kenangan.jpg" width="1280" height="840" loading="lazy" decoding="async" alt="Tokoh tamu berjalan di jalan batu di antara pepohonan, dengan bingkai-bingkai foto cerita mempelai di sisinya."></div></div>
+          <div>
+            <h4>Jalan kenangan</h4>
+            <p>Cerita kalian jadi jalan kecil dengan bingkai foto di sisinya. Tamu berjalan dari pertama bertemu sampai hari pernikahan.</p>
+          </div>
+        </article>
+        <article class="unggul">
+          <div class="unggul__gambar"><div class="zum"><img src="/gambar/fitur-foto-bareng.jpg" width="1280" height="840" loading="lazy" decoding="async" alt="Boneka tamu berbatik melambai di samping kedua mempelai contoh di pelaminan adat Toraja."></div></div>
+          <div>
+            <h4>Foto bareng mempelai</h4>
+            <p>Tokoh tamu berdiri di samping mempelai, memilih gaya, lalu menyimpan fotonya. Tidak perlu kamera, karena yang difoto adalah bonekanya.</p>
+          </div>
+        </article>
+        <article class="unggul">
           <div class="unggul__gambar"><div class="zum"><img src="/gambar/fitur-mempelai.jpg" width="1280" height="840" loading="lazy" decoding="async" alt="Sepasang mempelai contoh, Raka dan Nadia, dari dekat di pelaminan gedung dengan busana adat Palembang."></div></div>
           <div>
             <h4>Kedua mempelai</h4>
@@ -269,7 +284,11 @@
         <div><dt>Galeri</dt><dd>Foto-foto mempelai yang bisa dibuka satu per satu. Bila belum ada foto, tampil gambar dari template 3D.</dd></div>
         <div><dt>Photobox</dt><dd>Tiga foto dengan hitung mundur dari kamera, atau pilih dari galeri ponsel. Hasilnya berbentuk strip dengan nama dan tanggal, dan bisa disimpan. Foto diproses di perangkat dan tidak dikirim ke mana pun.</dd></div>
         <div><dt>Kehadiran dan ucapan</dt><dd>Tamu menjawab hadir, belum pasti, atau tidak bisa, menulis jumlah yang datang, dan meninggalkan ucapan.</dd></div>
-        <div><dt>Musik</dt><dd>Musik kotak musik yang dimainkan langsung di perangkat, tanpa file audio. Menyala saat tamu menekan tombol masuk, bisa dimatikan kapan saja.</dd></div>
+        <div><dt>Pohon ucapan</dt><dd>Ucapan tamu tergantung di pohon sebagai kartu kecil, jadi pohonnya makin penuh menjelang hari acara.</dd></div>
+        <div><dt>Penyambut adat</dt><dd>Dua penyambut berbatik memberi salam di pintu masuk, dengan sapaan sesuai adat yang dipilih.</dd></div>
+        <div><dt>Gerakan tokoh</dt><dd>Tamu bisa melambai, menari, melempar kelopak, atau bertepuk tangan.</dd></div>
+        <div><dt>Kembang api penutup</dt><dd>Setelah semua lentera menyala, kembang api muncul di atas pelaminan.</dd></div>
+        <div><dt>Musik khas adat</dt><dd>Lagu ciptaan sendiri dengan warna bunyi yang mengikuti adat, dimainkan langsung di perangkat. Menyala saat tamu menekan tombol masuk, bisa dimatikan kapan saja.</dd></div>
         <div><dt>Halaman biasa</dt><dd>Kalau 3D tidak bisa dibuka di perangkat tamu, undangan tampil sebagai halaman biasa. Tamu juga bisa memilihnya sendiri.</dd></div>
         <div><dt>Kurangi gerak</dt><dd>Mengikuti pengaturan kurangi gerak di perangkat.</dd></div>
       </dl>
@@ -283,11 +302,23 @@
           </div>
           <div>
             <h4>Ganti pilihan kapan saja</h4>
-            <p>Tempat, waktu, bunga, adat, dan karakter mempelai bisa diganti setelah jadi. Isi undangan tidak perlu ditulis ulang.</p>
+            <p>Tempat, waktu, cuaca, bunga, adat, dan karakter mempelai bisa diganti setelah jadi. Isi undangan tidak perlu ditulis ulang.</p>
+          </div>
+        </article>
+        <article class="unggul">
+          <div class="unggul__gambar pasangan">
+            <figure><div class="zum"><img src="/gambar/fitur-gerimis.jpg" width="960" height="630" loading="lazy" decoding="async" alt="Contoh halaman rumah adat Minangkabau saat gerimis, tokoh tamu berjalan memakai payung."></div><figcaption>Gerimis dengan payung</figcaption></figure>
+            <figure><div class="zum"><img src="/gambar/fitur-gugur.jpg" width="960" height="630" loading="lazy" decoding="async" alt="Contoh pesta kebun dengan daun-daun berguguran di sekitar tokoh tamu."></div><figcaption>Daun berguguran</figcaption></figure>
+          </div>
+          <div>
+            <h4>Cuaca ikut dipilih</h4>
+            <p>Biarkan cerah, atau tambahkan gerimis atau daun berguguran.</p>
           </div>
         </article>
       </div>
       <dl class="ringkas">
+        <div><dt>Berubah setelah acara</dt><dd>Sesudah hari pernikahan, undangan menjadi kenangan: ucapan terima kasih dan foto pernikahan menggantikan hitungan hari.</dd></div>
+        <div><dt>Gambar di WhatsApp</dt><dd>Tautan yang dikirim menampilkan gambar tempat acara, nama mempelai, dan tanggalnya.</dd></div>
         <div><dt>Banyak undangan</dt><dd>Satu tempat mengelola banyak undangan. Tiap pasangan punya isi, tamu, tautan, dan ucapan sendiri.</dd></div>
         <div><dt>Dua cara membagikan</dt><dd>Satu tautan untuk semua tamu, atau tautan pribadi per nama. Dikirim lewat salin pesan atau langsung ke WhatsApp.</dd></div>
         <div><dt>Tautan bisa dimatikan</dt><dd>Tautan bersama bisa dimatikan atau diganti kalau tersebar terlalu luas.</dd></div>
@@ -316,7 +347,7 @@
           <li>
             <span class="no" aria-hidden="true">1</span>
             <h3>Pilih template</h3>
-            <p>Atur tempat, adat, bunga, waktu, dan karakter mempelai sampai cocok.</p>
+            <p>Atur tempat, adat, bunga, waktu, cuaca, dan karakter mempelai sampai cocok.</p>
           </li>
           <li>
             <span class="no" aria-hidden="true">2</span>
@@ -341,7 +372,7 @@
       <div>
         <details>
           <summary>Bisakah pilihan diganti setelah undangan jadi?<svg aria-hidden="true"><use href="#i-bawah"/></svg></summary>
-          <p>Bisa. Tempat, waktu, bunga, adat, dan karakter mempelai bisa diganti kapan saja, dan isi undangan tetap sama. Setelah disimpan, undangan langsung ikut berubah.</p>
+          <p>Bisa. Tempat, waktu, cuaca, bunga, adat, dan karakter mempelai bisa diganti kapan saja, dan isi undangan tetap sama. Setelah disimpan, undangan langsung ikut berubah.</p>
         </details>
         <details>
           <summary>Bisakah mempelai wanita memakai kerudung dengan busana adat?<svg aria-hidden="true"><use href="#i-bawah"/></svg></summary>

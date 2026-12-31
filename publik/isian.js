@@ -41,7 +41,7 @@
 
   /* bentuk akhir untuk halaman undangan. Yang wajib tetapi kosong diisi contoh, per orang dan per tempat supaya tidak tercampur */
   function hasil() {
-    const k = s.k, d = M.rapikan({ ...I, venue: s.venue, adat: s.adat, bunga: s.bunga, waktu: s.waktu, karakter: { pria: { kulit: k.kulitpria, rambut: k.rambutpria }, wanita: { kulit: k.kulitwanita, rambut: k.rambutwanita, kerudung: k.kerudung, warna: k.warna } } }, M.AWAL, alamatBlob);
+    const k = s.k, d = M.rapikan({ ...I, venue: s.venue, adat: s.adat, bunga: s.bunga, waktu: s.waktu, cuaca: s.cuaca, karakter: { pria: { kulit: k.kulitpria, rambut: k.rambutpria }, wanita: { kulit: k.kulitwanita, rambut: k.rambutwanita, kerudung: k.kerudung, warna: k.warna } } }, M.AWAL, alamatBlob);
     const contoh = M.kurang(d).length > 0, a = d.acara, C = SAMPEL.acara;
     for (const x of ['pria', 'wanita']) { const o = d.mempelai[x]; if (o.panggilan) continue; if (o.lengkap) o.panggilan = o.lengkap.split(' ')[0].slice(0, 30); else Object.assign(o, { ...SAMPEL.orang[x], ...(o.orangTua && { orangTua: o.orangTua }) }); }
     if (!a.jamMulai) { a.jamMulai = C.jamMulai; a.jamSelesai ||= C.jamSelesai; }
@@ -62,6 +62,10 @@
   function pilihan(label, D, nilai, saat, atribut) {
     const x = h('select', '', null, atribut); for (const o of D) x.append(new Option(o.nama, o.kunci)); x.value = nilai; x.addEventListener('change', () => saat(x.value)); return bungkus(label, x);
   }
+  function centang(p, label, ket) {
+    const x = h('input', '', null, { type: 'checkbox', 'data-p': p }), l = h('label', 'centang', null), t = h('span', '', label); x.checked = ambil(p); x.addEventListener('change', () => { taruh(p, x.checked); berubah(); });
+    t.append(h('small', '', ket)); l.append(x, t); return l;
+  }
   const dua = (...a) => { const d = h('div', 'dua'); d.append(...a); return d; };
   const judul = (t) => h('h3', '', t), ket = (t) => h('p', 'ket', t);
   /* pertanyaan di tempat, bukan jendela di atas jendela */
@@ -72,7 +76,7 @@
   const BARIS = {
     rundown: { baru: { jam: '', judul: '', ket: '' }, maks: 30, tambah: 'Tambah acara', kolom: [['jam', 'Jam', 'time'], ['judul', 'Acara', 'text', 80], ['ket', 'Keterangan', 'text', 200]], cek: (r) => (r.judul || !(r.jam || r.ket) ? '' : 'Isi nama acaranya supaya ikut tampil.') },
     'hadiah.rekening': { baru: { bank: '', nomor: '', atasNama: '' }, maks: 8, tambah: 'Tambah rekening', kolom: [['bank', 'Bank atau dompet digital', 'text', 50], ['nomor', 'Nomor', 'text', 40], ['atasNama', 'Atas nama', 'text', 80]], cek: (r) => ((r.bank && r.nomor) || !(r.bank || r.nomor || r.atasNama) ? '' : 'Isi nama bank dan nomornya supaya ikut tampil.') },
-    cerita: { baru: { judul: '', isi: '' }, maks: 12, tambah: 'Tambah bagian cerita', kolom: [['judul', 'Judul', 'text', 80], ['isi', 'Cerita', 'area', 900]], cek: () => '' },
+    cerita: { foto: true, baru: { judul: '', isi: '', foto: '' }, maks: 12, tambah: 'Tambah bagian cerita', kolom: [['judul', 'Judul', 'text', 80], ['isi', 'Cerita', 'area', 900]], cek: () => '' },
   };
   function daftar(p) {
     const w = h('div', 'daftar-isian', null, { 'data-daftar': p }), B = BARIS[p];
@@ -81,8 +85,9 @@
       w.replaceChildren(...L.map((r, i) => {
         const d = h('div', 'butir'), salah = h('p', 'salah', B.cek(r)), alat = h('div', 'alat');
         for (const [k, l, t, n] of B.kolom) { const x = h(t === 'area' ? 'textarea' : 'input', '', null, { ...(t === 'area' ? { rows: 3 } : { type: t }), ...(n && { maxlength: n }) }); x.value = r[k]; x.addEventListener('input', () => { r[k] = x.value; salah.textContent = B.cek(r); berubah(); }); d.append(bungkus(l, x)); }
+        if (B.foto) d.append(kotakFoto(r, 'Pilih foto untuk cerita ini', `Foto cerita ${i + 1}`));
         if (i) alat.append(tombol('Naikkan', 'kecil-saja', () => { L.splice(i - 1, 0, L.splice(i, 1)[0]); berubah(); tulis(i - 1); }, `Naikkan baris ${i + 1}`));
-        alat.append(tombol('Hapus', 'kecil-saja hapus', () => { L.splice(i, 1); berubah(); tulis(-1); }, `Hapus baris ${i + 1}`));
+        alat.append(tombol('Hapus', 'kecil-saja hapus', () => { if (B.foto && r.foto) URL.revokeObjectURL(r.foto); L.splice(i, 1); berubah(); tulis(-1); }, `Hapus baris ${i + 1}`));
         d.append(salah, alat); return d;
       }));
       if (L.length < B.maks) w.append(tombol(B.tambah, 'tombol', () => { L.push({ ...B.baru }); berubah(); tulis(L.length - 1); }));
@@ -110,26 +115,27 @@
     });
     w.append(t, i); luar.append(w, salah); luar.salah = salah; return luar;
   }
-  function kotakFoto() {
+  /* satu foto yang disimpan di o.foto */
+  function kotakFoto(o, ajakan, alt) {
     const w = h('div', 'daftar-isian');
     const tulis = (gagal = '') => {
-      const v = I.mempelai.foto, u = unggah(v ? 'Ganti foto' : 'Pilih foto berdua', 'image/*', false, async (f) => { const b = await kecilkan(f); if (I.mempelai.foto) URL.revokeObjectURL(I.mempelai.foto); I.mempelai.foto = b; }, tulis); u.salah.textContent = gagal; w.replaceChildren();
-      if (v) { const d = h('div', 'foto'); d.append(h('img', '', null, { src: v, alt: 'Foto berdua' }), tombol('Hapus foto', 'kecil-saja hapus', () => { URL.revokeObjectURL(v); I.mempelai.foto = ''; berubah(); tulis(); })); w.append(d); }
+      const v = o.foto, u = unggah(v ? 'Ganti foto' : ajakan, 'image/*', false, async (f) => { const b = await kecilkan(f); if (o.foto) URL.revokeObjectURL(o.foto); o.foto = b; }, tulis); u.salah.textContent = gagal; w.replaceChildren();
+      if (v) { const d = h('div', 'foto'); d.append(h('img', '', null, { src: v, alt }), tombol('Hapus foto', 'kecil-saja hapus', () => { URL.revokeObjectURL(v); o.foto = ''; berubah(); tulis(); })); w.append(d); }
       w.append(u);
     };
     tulis(); return w;
   }
-  function kotakGaleri() {
+  function kotakGaleri(p, ajakan) {
     const w = h('div', 'daftar-isian');
     const tulis = (gagal = '') => {
-      const L = I.galeri;
+      const L = ambil(p);
       w.replaceChildren(...L.map((g, i) => {
         const d = h('div', 'foto'), x = h('input', '', null, { type: 'text', maxlength: 120, placeholder: 'Keterangan foto', 'aria-label': `Keterangan foto ${i + 1}` }), alat = h('div', 'alat'); x.value = g.ket; x.addEventListener('input', () => { g.ket = x.value; berubah(); });
         if (i) alat.append(tombol('Majukan', 'kecil-saja', () => { L.splice(i - 1, 0, L.splice(i, 1)[0]); berubah(); tulis(); }, `Majukan foto ${i + 1}`));
         alat.append(tombol('Hapus', 'kecil-saja hapus', () => { URL.revokeObjectURL(g.file); L.splice(i, 1); berubah(); tulis(); }, `Hapus foto ${i + 1}`));
         d.append(h('img', '', null, { src: g.file, alt: g.ket || `Foto ${i + 1}` }), x, alat); return d;
       }));
-      if (L.length < 40) { const u = unggah('Pilih foto galeri', 'image/*', true, async (f) => { if (I.galeri.length >= 40) throw new Error('Galeri sudah penuh, paling banyak 40 foto.'); I.galeri.push({ file: await kecilkan(f), ket: '' }); }, tulis); u.salah.textContent = gagal; w.append(u); }
+      if (L.length < 40) { const u = unggah(ajakan, 'image/*', true, async (f) => { if (L.length >= 40) throw new Error('Galeri sudah penuh, paling banyak 40 foto.'); L.push({ file: await kecilkan(f), ket: '' }); }, tulis); u.salah.textContent = gagal; w.append(u); }
     };
     tulis(); return w;
   }
@@ -170,7 +176,7 @@
   }
   function kotakTemplat() {
     const g = (k, label) => pilihan(label, P[k], s[k], (v) => { ubah(k, v); ikutTempat(); berubah(); tulisJudul(); if (k === 'venue') tulisForm(); }, { 'data-templat': k });
-    return [dua(g('venue', 'Tempat'), g('adat', 'Adat'), g('bunga', 'Bunga'), g('waktu', 'Waktu'))];
+    return [g('venue', 'Tempat'), dua(g('adat', 'Adat'), g('bunga', 'Bunga'), g('waktu', 'Waktu'), g('cuaca', 'Cuaca')), centang('sambutan', 'Penyambut adat di pintu masuk', 'Dua penyambut berbatik memberi salam saat tamu lewat. Hanya tampil kalau adat dipilih.')];
   }
   function kotakKarakter() {
     const K = P.karakter, w = h('div', 'daftar-isian'); if (!K) return [ket('Pilihan karakter belum bisa dimuat.')];
@@ -187,14 +193,15 @@
   const BAGIAN = [
     ['templat', 'Template', kotakTemplat],
     ['karakter', 'Karakter mempelai', kotakKarakter],
-    ['mempelai', 'Mempelai', () => [...orang('pria', 'Mempelai pria', SAMPEL.orang.pria), ...orang('wanita', 'Mempelai wanita', SAMPEL.orang.wanita), bidang('mempelai.pembuka', 'Kalimat pembuka', { area: 3, maks: 500 }), judul('Foto berdua'), ket('Kalau kosong, undangan memakai gambar tokoh di tempat acara.'), kotakFoto()], () => 'mempelai'],
+    ['mempelai', 'Mempelai', () => [...orang('pria', 'Mempelai pria', SAMPEL.orang.pria), ...orang('wanita', 'Mempelai wanita', SAMPEL.orang.wanita), bidang('mempelai.pembuka', 'Kalimat pembuka', { area: 3, maks: 500 }), judul('Foto berdua'), ket('Kalau kosong, undangan memakai gambar tokoh di tempat acara.'), kotakFoto(I.mempelai, 'Pilih foto berdua', 'Foto berdua')], () => 'mempelai'],
     ['bacaan', 'Bacaan dan doa', () => [ket('Pilih agama, bacaannya terisi sendiri dan boleh diubah. Bacaan pertama tampil di atas nama mempelai, bacaan kedua dibacakan Pak Surya, yang memakai jas di atas batik, dan peci kalau agamanya Islam.'), kotakBacaan()], () => { const b = I.bacaan, x = b.isi[1]; return b.agama && (x.arab || x.latin || x.teks) ? 'doa' : 'mempelai'; }],
     ['acara', 'Acara', () => [dua(bidang('acara.tanggal', 'Tanggal', { tipe: 'date' }), pilihan('Zona waktu', ['WIB', 'WITA', 'WIT'].map((x) => ({ kunci: x, nama: x })), I.acara.zona, (v) => { I.acara.zona = v; berubah(); }), bidang('acara.jamMulai', 'Jam mulai', { tipe: 'time' }), bidang('acara.jamSelesai', 'Jam selesai', { tipe: 'time' })), bidang('acara.tempat', 'Nama tempat', { maks: 120, contoh: 'Contoh: Gedung Serbaguna' }), bidang('acara.alamat', 'Alamat', { area: 2, maks: 300 }), kotakPeta()], () => 'acara'],
     ['rundown', 'Susunan acara', () => [ket('Tiga acara pertama juga tertulis di papan dekat pintu masuk.'), daftar('rundown')], () => 'rundown'],
-    ['galeri', 'Galeri foto', () => [ket('Paling banyak 40 foto. Empat foto pertama dipajang di tempat acara.'), kotakGaleri()], () => 'galeri'],
+    ['galeri', 'Galeri foto', () => [ket('Paling banyak 40 foto. Empat foto pertama dipajang di tempat acara.'), kotakGaleri('galeri', 'Pilih foto galeri')], () => 'galeri'],
     ['hadiah', 'Hadiah', () => [bidang('hadiah.pesan', 'Pesan', { area: 2, maks: 400 }), judul('Rekening'), ket('Untuk mencoba, nomor contoh sudah cukup.'), daftar('hadiah.rekening'), bidang('hadiah.alamatKirim', 'Alamat kirim kado', { area: 2, maks: 300 })], () => 'hadiah'],
-    ['cerita', 'Cerita mempelai', () => [ket('Dibuka lewat Pak Surya atau Daftar isi. Boleh kosong.'), daftar('cerita')], () => 'cerita'],
-    ['lagu', 'Lagu', () => [ket('Kalau kosong, undangan memakai musik bawaan. Pakai lagu yang memang boleh kamu pakai.'), kotakLagu()]],
+    ['cerita', 'Cerita mempelai', () => [ket('Setiap bagian menjadi satu bingkai di Jalan kenangan yang bisa dijelajahi tamu, juga bisa dibaca lewat Daftar isi. Boleh kosong.'), daftar('cerita')], () => 'cerita'],
+    ['lagu', 'Lagu', () => [ket('Kalau kosong, undangan memakai musik bawaan. Pakai lagu yang memang boleh kamu pakai.'), kotakLagu(), pilihan('Musik bawaan', [{ kunci: '', nama: 'Mengikuti adat yang dipilih' }, { kunci: 'canon', nama: 'Musik klasik lembut' }], I.lagu, (v) => { I.lagu = v; berubah(); }), ket('Nada khas adat dibuat komputer dan disederhanakan, bukan rekaman pemusik. Tanpa adat, yang terdengar musik klasik lembut.')]],
+    ['setelah', 'Setelah acara', () => [ket('Undangan berubah menjadi kenangan: ucapan terima kasih dan foto pernikahan menggantikan hitungan hari dan isian kehadiran.'), pilihan('Kapan berubah', [{ kunci: 'auto', nama: 'Otomatis setelah acara selesai' }, { kunci: 'ya', nama: 'Sekarang' }, { kunci: 'tidak', nama: 'Jangan berubah' }], I.setelah.mode, (v) => { I.setelah.mode = v; berubah(); }), bidang('setelah.pesan', 'Ucapan terima kasih', { area: 3, maks: 700 }), judul('Foto pernikahan'), ket('Kalau kosong, galeri tetap memakai foto sebelum acara.'), kotakGaleri('setelah.foto', 'Pilih foto pernikahan'), ket('Untuk mencobanya di demo, pilih Sekarang lalu tampilkan undangannya.')]],
     ['sapaan', 'Sapaan tokoh', () => [bidang('percakapan.mempelai', 'Kedua mempelai, satu kalimat per baris', { area: 5, baris: true, ket: 'Tulis {tamu} di tempat nama tamu harus muncul. Paling banyak 10 kalimat, masing-masing 90 huruf.' }), bidang('percakapan.pakSurya', 'Pak Surya, pembaca doa', { maks: 90 }), bidang('percakapan.mbakRani', 'Mbak Rani, pemandu', { maks: 90 })]],
     ['pesan', 'Tamu dan pesan pengantar', () => [bidang('tamu', 'Nama tamu untuk dicoba', { maks: 60, contoh: `Contoh: ${SAMPEL.tamu}`, saat: () => { for (const o of G.querySelectorAll('.pratinjau-pesan')) o.tulis(); } }), bidang('maksTamu', 'Paling banyak berapa orang per undangan', { tipe: 'number', atribut: { min: 1, max: 20, inputmode: 'numeric' } }), kotakPesan('pesanUndangan', 'Pesan untuk tautan pribadi', 7, '{nama} diganti nama tamu, {tautan} diganti tautan pribadinya.'), kotakPesan('pesanBersama', 'Pesan untuk tautan bersama', 6, 'Dipakai kalau satu tautan dikirim ke banyak tamu.')], () => 'ucapan', 'Lihat formulir kehadiran'],
   ];
@@ -205,7 +212,7 @@
   function tulisForm() {
     const terbuka = new Set([...G.querySelectorAll('details[open]')].map((d) => d.dataset.bagian)); if (!G.querySelector('details')) terbuka.add('mempelai'); const y = G.scrollTop, aktif = document.activeElement?.dataset?.templat;
     const T2 = h('div', 'tanya'), akhir = h('div', 'dalam');
-    akhir.append(tombol('Kembalikan semua ke contoh', 'kecil-saja', () => tanya(T2, 'Semua isian, foto, dan lagu di formulir ini akan dihapus dari perangkatmu.', 'Hapus dan kembalikan', () => { for (const u of [I.mempelai.foto, I.musik, ...I.galeri.map((g) => g.file)]) if (u) URL.revokeObjectURL(u); I = isiAwal(); ikutTempat(); berubah(); tulisForm(); })), T2);
+    akhir.append(tombol('Kembalikan semua ke contoh', 'kecil-saja', () => tanya(T2, 'Semua isian, foto, dan lagu di formulir ini akan dihapus dari perangkatmu.', 'Hapus dan kembalikan', () => { for (const u of [I.mempelai.foto, I.musik, ...[...I.galeri, ...I.setelah.foto].map((g) => g.file), ...I.cerita.map((c) => c.foto)]) if (u) URL.revokeObjectURL(u); I = isiAwal(); ikutTempat(); berubah(); tulisForm(); })), T2);
     akhir.firstChild.style.justifySelf = 'start';
     G.replaceChildren(h('p', 'isian__awal', 'Isi seperti undangan sungguhan, lalu lihat hasilnya. Nama, tanggal, dan tempat yang masih kosong memakai contoh. Isianmu tidak dikirim ke mana pun: teksnya tersimpan di perangkat ini, foto dan lagu hilang saat halaman ditutup.'), ...BAGIAN.map(([id, t, isi, panel, teks]) => {
       const d = h('details', '', null, { 'data-bagian': id }), r = h('summary', '', null), w = h('div', 'dalam'); r.append(h('span', '', t)); r.insertAdjacentHTML('beforeend', '<svg aria-hidden="true"><use href="#i-bawah"/></svg>'); d.append(r, w); d.open = terbuka.has(id);
@@ -228,7 +235,7 @@
     if (v === 'undangan' && M && (!iframe || basi) && T.dataset.state !== 'gagal') muat('');
   }
   function skala() { const w = T.clientWidth, t = T.clientHeight; if (w && t) $('layarTamu').style.setProperty('--skala', Math.min(1, (t - 32) / 864, (w - 32) / 410).toFixed(4)); }
-  function tulisJudul() { const r = ringkas(); $('jendelaJudul').textContent = r.v; $('jendelaRinci').textContent = r.rinci; }
+  function tulisJudul() { const r = ringkas(); $('jendelaJudul').textContent = r.v; $('jendelaRinci').textContent = r.rinci + (s.cuaca ? `, ${nama(P.cuaca, s.cuaca).toLowerCase()}` : ''); }
 
   async function ambilModul() {
     if (M) return;

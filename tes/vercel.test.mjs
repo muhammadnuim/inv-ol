@@ -27,7 +27,7 @@ test('foto untuk semua kombinasi ada', () => {
     const nama = [v, a || 'tanpa', b, w].filter(Boolean).join('-') + ekst;
     assert.ok(existsSync(join(dist, 'adegan/gambar', nama)), nama); n++;
   }
-  assert.equal(n, 945);
+  assert.equal(n, 1890);
 });
 
 test('setelan bersih dan alat kerja tidak ikut', () => {

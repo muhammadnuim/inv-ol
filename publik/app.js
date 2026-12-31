@@ -10,7 +10,10 @@ const BAWAAN = {
   venue: [
     { kunci: 'taman', nama: 'Taman kolam', ket: 'Pelaminan di tengah kolam, tamu lewat jembatan' },
     { kunci: 'kebun', nama: 'Pesta kebun', ket: 'Pelaminan di halaman rumput, tanpa kolam' },
-    { kunci: 'gedung', nama: 'Gedung', ket: 'Pelaminan di ruang resepsi dengan karpet dan meja bundar' }
+    { kunci: 'gedung', nama: 'Gedung', ket: 'Pelaminan di ruang resepsi dengan karpet dan meja bundar' },
+    { kunci: 'pantai', nama: 'Tepi pantai', ket: 'Pelaminan di pasir membelakangi laut, dengan obor dan pohon kelapa' },
+    { kunci: 'sawah', nama: 'Sawah dan gunung', ket: 'Jalan setapak di antara padi, saung, dan gunung berkabut' },
+    { kunci: 'rumah', nama: 'Halaman rumah adat', ket: 'Rumah di belakang pelaminan mengikuti adat yang dipilih' }
   ],
   adat: [
     ['', 'Tanpa adat'], ['jawa', 'Jawa'], ['sunda', 'Sunda'], ['betawi', 'Betawi'], ['minang', 'Minangkabau'], ['batak', 'Batak Toba'],
@@ -20,7 +23,8 @@ const BAWAAN = {
   bunga: [
     ['', 'Putih klasik'], ['rustik', 'Rustik'], ['tropis', 'Tropis'], ['wisteria', 'Hujan wisteria'], ['merah', 'Mawar merah'], ['padang', 'Padang bunga'], ['pastel', 'Peoni pastel']
   ].map(([kunci, nama]) => ({ kunci, nama })),
-  waktu: [['', 'Senja'], ['siang', 'Siang cerah'], ['malam', 'Malam penuh lampu']].map(([kunci, nama]) => ({ kunci, nama }))
+  waktu: [['', 'Senja'], ['siang', 'Siang cerah'], ['malam', 'Malam penuh lampu']].map(([kunci, nama]) => ({ kunci, nama })),
+  cuaca: [['', 'Cerah'], ['gerimis', 'Gerimis'], ['gugur', 'Daun berguguran']].map(([kunci, nama]) => ({ kunci, nama }))
 };
 
 /* Pengelompokan adat menurut pulau: tetap di halaman, tidak ada di pilihan.json */
@@ -39,7 +43,10 @@ const KET = {
   venue: {
     taman: 'Pelaminan berdiri di tengah kolam teratai, dihubungkan jembatan kayu, dengan jalan batu dan lampu lentera di sekelilingnya.',
     kebun: 'Pesta di halaman rumput tanpa kolam: pelaminan kayu di ujung jalan batu, kursi tamu berbaris, dan lampu gantung di atasnya.',
-    gedung: 'Ruang resepsi dengan lantai bermotif, karpet hijau di lorong tengah, dan meja bundar untuk tamu di kiri dan kanan.'
+    gedung: 'Ruang resepsi dengan lantai bermotif, karpet hijau di lorong tengah, dan meja bundar untuk tamu di kiri dan kanan.',
+    pantai: 'Pelaminan di atas pasir membelakangi laut, dengan perahu layar, obor, pohon kelapa, dan matahari yang hampir tenggelam.',
+    sawah: 'Pelaminan di tepi sawah bertingkat dengan padi yang menguning, saung, orang-orangan sawah, dan gunung di kejauhan.',
+    rumah: 'Pelaminan di halaman rumah besar. Bentuk rumahnya mengikuti adat, dari gonjong Minangkabau sampai tongkonan Toraja.'
   },
   adat: {
     '': 'Latar hijau tua dengan dua lengkung berbingkai emas dan bunga putih, tanpa hiasan atau busana adat.',
@@ -71,15 +78,20 @@ const KET = {
     '': 'Cahaya hangat keemasan, dengan lampu dan lentera yang mulai menyala.',
     siang: 'Langit biru, rumput hijau terang, dan cahaya matahari.',
     malam: 'Bulan, bintang, untaian lampu, dan kunang-kunang di bawah langit gelap.'
+  },
+  cuaca: {
+    '': 'Tanpa hujan atau daun jatuh.',
+    gerimis: 'Hujan rintik, riak air, dan payung warna-warni.',
+    gugur: 'Daun jingga dan kuning melayang turun ke jalan.'
   }
 };
 
 /* Potongan gambar galeri: taman sudah dipotret dekat jadi tanpa zum, supaya atap pelaminan tidak terpotong */
-const ZUM = { taman: ['1', '50% 50%'], kebun: ['1.06', '50% 30%'], gedung: ['1', '50% 50%'] };
+const ZUM = { taman: ['1', '50% 50%'], kebun: ['1.06', '50% 30%'], gedung: ['1', '50% 50%'], pantai: ['1', '50% 50%'], sawah: ['1', '50% 50%'], rumah: ['1', '50% 50%'] };
 
 const GAMBAR = '/adegan/gambar/';
 let P = BAWAAN;
-const s = { venue: 'taman', adat: '', bunga: '', waktu: '', k: { kulitpria: 'langsat', rambutpria: '', kulitwanita: 'gading', rambutwanita: '', kerudung: '', warna: '' } };
+const s = { venue: 'taman', adat: '', bunga: '', waktu: '', cuaca: '', k: { kulitpria: 'langsat', rambutpria: '', kulitwanita: 'gading', rambutwanita: '', kerudung: '', warna: '' } };
 const $ = (id) => document.getElementById(id);
 const nama = (daftar, kunci) => (daftar.find((x) => x.kunci === kunci) || {}).nama || '';
 const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -110,6 +122,7 @@ function bangun() {
   const pertama = $('adatDaftar').firstElementChild; if (pertama) pertama.style.gridTemplateColumns = '1fr';
   $('bungaSet').innerHTML = P.bunga.map((b) => opsi('bunga', b.kunci, b.nama, b.kunci === s.bunga)).join('');
   $('waktuSet').innerHTML = P.waktu.map((w) => opsi('waktu', w.kunci, w.nama, w.kunci === s.waktu)).join('');
+  $('cuacaSet').innerHTML = P.cuaca.map((c) => opsi('cuaca', c.kunci, c.nama, c.kunci === s.cuaca)).join('');
 }
 
 /* ---- gambar yang tampil selalu memuat keempat pilihan sekaligus. Bunga dan waktu bawaan tidak ditulis di nama berkas ---- */
@@ -118,7 +131,7 @@ function ringkas() {
   const v = nama(P.venue, s.venue);
   const adat = s.adat ? `Adat ${nama(P.adat, s.adat)}` : 'Tanpa adat';
   const ekstra = [s.bunga ? `bunga ${nama(P.bunga, s.bunga)}` : '', s.waktu ? nama(P.waktu, s.waktu).toLowerCase() : ''].filter(Boolean);
-  const kalimat = `Pilihanmu: ${v}, ${s.adat ? 'adat ' + nama(P.adat, s.adat) : 'tanpa adat'}, bunga ${nama(P.bunga, s.bunga)}, waktu ${nama(P.waktu, s.waktu)}.`;
+  const kalimat = `Pilihanmu: ${v}, ${s.adat ? 'adat ' + nama(P.adat, s.adat) : 'tanpa adat'}, bunga ${nama(P.bunga, s.bunga)}, waktu ${nama(P.waktu, s.waktu)}, cuaca ${nama(P.cuaca, s.cuaca).toLowerCase()}.`;
   return { v, adat, ekstra, rinci: [adat, ...ekstra].join(', '), kalimat };
 }
 function tulisKet(el, teks) { el.textContent = teks; }
@@ -134,7 +147,8 @@ function tulisPilihan() {
   tulisKet($('adatKet'), ket('adat', s.adat));
   tulisKet($('bungaKet'), ket('bunga', s.bunga));
   tulisKet($('waktuKet'), ket('waktu', s.waktu));
-  $('lanjutNilai').textContent = `${nama(P.bunga, s.bunga)}, ${nama(P.waktu, s.waktu)}`;
+  tulisKet($('cuacaKet'), s.cuaca && s.venue === 'gedung' ? 'Di dalam gedung cuaca tidak terlihat. Pilih tempat lain untuk melihatnya.' : ket('cuaca', s.cuaca) + (s.cuaca ? ' Gambar template tetap cerah, cuacanya terlihat di demo.' : ''));
+  $('lanjutNilai').textContent = `${nama(P.bunga, s.bunga)}, ${nama(P.waktu, s.waktu)}, ${nama(P.cuaca, s.cuaca)}`;
   const a = URUTAN_ADAT, i = a.indexOf(s.adat);
   const nm = (k) => (k ? nama(P.adat, k) : 'Tanpa adat');
   $('sebelum').setAttribute('aria-label', `Adat sebelumnya: ${nm(a[(i - 1 + a.length) % a.length])}`);
@@ -144,12 +158,12 @@ function tulisPilihan() {
   document.querySelectorAll('a[data-wa]').forEach((a) => { a.href = urlWa(a.dataset.paket || ''); });
   try {
     const k = new URLSearchParams(); k.set('venue', s.venue);
-    ['adat', 'bunga', 'waktu'].forEach((n) => { if (s[n]) k.set(n, s[n]); }); tambahK(k);
+    ['adat', 'bunga', 'waktu', 'cuaca'].forEach((n) => { if (s[n]) k.set(n, s[n]); }); tambahK(k);
     history.replaceState(history.state, '', `?${k}${location.hash}`);
   } catch (e) { /* alamat tidak bisa diubah: tidak apa-apa */ }
 }
 function sinkronRadio() {
-  for (const g of ['venue', 'adat', 'bunga', 'waktu']) {
+  for (const g of ['venue', 'adat', 'bunga', 'waktu', 'cuaca']) {
     const r = document.querySelector(`input[name=${g}][value="${s[g]}"]`);
     if (r) r.checked = true;
   }
@@ -209,7 +223,7 @@ $('sesudah').addEventListener('click', () => geser(1));
 $('acak').addEventListener('click', () => {
   let v, a;
   do { v = P.venue[Math.floor(Math.random() * P.venue.length)].kunci; a = URUTAN_ADAT[Math.floor(Math.random() * URUTAN_ADAT.length)]; } while (v === s.venue && a === s.adat);
-  s.venue = v; s.adat = a; s.bunga = ''; s.waktu = '';
+  s.venue = v; s.adat = a; s.bunga = ''; s.waktu = ''; s.cuaca = '';
   segarkan();
   $('kabar').textContent = ringkas().kalimat;
 });
@@ -228,7 +242,7 @@ document.querySelector('[data-aksi=ulang-gambar]').addEventListener('click', tam
 const tambahK = (q) => { for (const k in K_AWAL) if (s.k[k] !== K_AWAL[k]) q.set(k, s.k[k]); };
 function urlDemo() {
   const q = new URLSearchParams();
-  for (const k of ['venue', 'adat', 'bunga', 'waktu']) if (s[k]) q.set(k, s[k]);
+  for (const k of ['venue', 'adat', 'bunga', 'waktu', 'cuaca']) if (s[k]) q.set(k, s[k]);
   tambahK(q);
   return `/adegan/?${q}`;
 }
@@ -240,7 +254,7 @@ function pesanWa(paket) {
   const merek = SETELAN.merek ? ` ${SETELAN.merek}` : '';
   const rk = ringkasK(), mempelai = rk ? `\n\nKarakter mempelai:\nPria: ${rk.pria}\nWanita: ${rk.wanita}` : '';
   const baris = paket ? `\nPaket: ${paket}` : '';
-  return `Halo${merek}, saya tertarik dengan undangan pernikahan digital 3D.\n\nTemplate yang saya pilih:\nTempat: ${r.v}\nAdat: ${s.adat ? nama(P.adat, s.adat) : 'Tanpa adat'}\nBunga: ${nama(P.bunga, s.bunga)}\nWaktu: ${nama(P.waktu, s.waktu)}${mempelai}${baris}\n\nMohon info cara memesannya. Terima kasih.`;
+  return `Halo${merek}, saya tertarik dengan undangan pernikahan digital 3D.\n\nTemplate yang saya pilih:\nTempat: ${r.v}\nAdat: ${s.adat ? nama(P.adat, s.adat) : 'Tanpa adat'}\nBunga: ${nama(P.bunga, s.bunga)}\nWaktu: ${nama(P.waktu, s.waktu)}\nCuaca: ${nama(P.cuaca, s.cuaca)}${mempelai}${baris}\n\nMohon info cara memesannya. Terima kasih.`;
 }
 const urlWa = (paket) => `https://wa.me/${nomorWa()}?text=${encodeURIComponent(pesanWa(paket))}`;
 const KET_KOSONG = 'Nomor WhatsApp untuk memesan belum diisi pemilik halaman ini. Kamu tetap bisa menyalin pilihanmu.';
@@ -375,7 +389,7 @@ function siapkanMempelai() {
   if ('IntersectionObserver' in window) new IntersectionObserver((es, o) => { if (es.some((e) => e.isIntersecting)) { o.disconnect(); muatBoneka(); } }, { rootMargin: '500px' }).observe($('mempelai')); else muatBoneka();
 }
 
-/* ---- galeri 45 template utama ---- */
+/* ---- galeri template utama ---- */
 let tabV = 'taman';
 function bangunGaleri() {
   $('tabVenue').innerHTML = P.venue.map((v) => `<button type="button" role="tab" id="tab-${v.kunci}" aria-selected="${v.kunci === tabV}" tabindex="${v.kunci === tabV ? 0 : -1}" data-v="${v.kunci}">${esc(v.nama)}</button>`).join('');
@@ -409,11 +423,11 @@ $('kisiGambar').addEventListener('click', (e) => {
 /* ---- gambar pembuka: berganti pelan antara beberapa suasana yang beda ---- */
 const SLIDE = [
   { v: 'kebun', a: 'minang' },
-  { v: 'gedung', a: 'bali', b: 'pastel' },
-  { v: 'taman', a: 'toraja', w: 'malam' },
-  { v: 'kebun', b: 'wisteria' },
+  { v: 'pantai', a: 'bali' },
+  { v: 'rumah', a: 'toraja', b: 'padang', w: 'siang' },
   { v: 'gedung', a: 'aceh', b: 'merah', w: 'malam' },
-  { v: 'kebun', a: 'batak', b: 'rustik', w: 'siang' }
+  { v: 'sawah', a: 'jawa' },
+  { v: 'taman', a: 'toraja', w: 'malam' }
 ];
 function infoSlide(sl) {
   const v = nama(P.venue, sl.v);
@@ -510,16 +524,17 @@ addEventListener('resize', ukur);
   const v = q.get('venue'), a = q.get('adat');
   if (BAWAAN.venue.some((x) => x.kunci === v)) s.venue = v;
   if (a !== null && BAWAAN.adat.some((x) => x.kunci === a)) s.adat = a;
-  const b = q.get('bunga'), w = q.get('waktu');
+  const b = q.get('bunga'), w = q.get('waktu'), c = q.get('cuaca');
   if (b && BAWAAN.bunga.some((x) => x.kunci === b)) s.bunga = b;
   if (w && BAWAAN.waktu.some((x) => x.kunci === w)) s.waktu = w;
+  if (c && BAWAAN.cuaca.some((x) => x.kunci === c)) s.cuaca = c;
   for (const k in K_AWAL) { const x = q.get(k); if (x && /^[a-z]{1,16}$/.test(x)) s.k[k] = x; }
   siapkanMempelai();
   tabV = s.venue; bangun(); bangunGaleri(); tulisPilihan(); bangunSemuaAksi();
   if (s.venue !== 'taman' || s.adat || s.bunga || s.waktu) tampilGambarPaksa();
   heroSiap(); ukur();
   fetch('/adegan/pilihan.json').then((r) => (r.ok ? r.json() : Promise.reject())).then((j) => {
-    if (j && j.venue && j.adat && j.bunga && j.waktu) { P = j; if (!kSah(j.karakter)) P.karakter = null; rapikanK(); bangunMempelai(); bangun(); bangunGaleri(); sinkronRadio(); tulisPilihan(); }
+    if (j && j.venue && j.adat && j.bunga && j.waktu) { P = { ...j, cuaca: j.cuaca || BAWAAN.cuaca }; if (!kSah(j.karakter)) P.karakter = null; rapikanK(); bangunMempelai(); bangun(); bangunGaleri(); sinkronRadio(); tulisPilihan(); }
     else tampilBanner();
   }).catch(() => { rapikanK(); tampilBanner(); });
   fetch('/api/setelan').then((r) => (r.ok ? r.json() : Promise.reject())).then(terapkanSetelan).catch(() => terapkanSetelan({}));

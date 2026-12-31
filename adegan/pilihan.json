@@ -14,6 +14,21 @@
       "kunci": "gedung",
       "nama": "Gedung",
       "ket": "Pelaminan di ruang resepsi dengan karpet dan meja bundar"
+    },
+    {
+      "kunci": "pantai",
+      "nama": "Tepi pantai",
+      "ket": "Pelaminan di pasir membelakangi laut, dengan obor dan pohon kelapa"
+    },
+    {
+      "kunci": "sawah",
+      "nama": "Sawah dan gunung",
+      "ket": "Jalan setapak di antara padi, saung, dan gunung berkabut"
+    },
+    {
+      "kunci": "rumah",
+      "nama": "Halaman rumah adat",
+      "ket": "Rumah di belakang pelaminan mengikuti adat yang dipilih"
     }
   ],
   "adat": [
@@ -145,6 +160,23 @@
       "kunci": "malam",
       "nama": "Malam penuh lampu",
       "ket": "Bulan, bintang, untaian lampu, dan kunang-kunang"
+    }
+  ],
+  "cuaca": [
+    {
+      "kunci": "",
+      "nama": "Cerah",
+      "ket": "Tanpa hujan atau daun jatuh"
+    },
+    {
+      "kunci": "gerimis",
+      "nama": "Gerimis",
+      "ket": "Hujan rintik, riak air, dan payung warna-warni"
+    },
+    {
+      "kunci": "gugur",
+      "nama": "Daun berguguran",
+      "ket": "Daun jingga dan kuning melayang turun ke jalan"
     }
   ],
   "karakter": {
